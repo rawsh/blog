@@ -13,6 +13,13 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://raw.sh'),
   title: 'Robert Washbourne | raw.sh',
   description: 'robert washbourne\'s ✨ website ✨',
+  themeColor: "#FFFFFF",
+  viewport: {
+    initialScale: 1,
+    width: "device-width",
+    maximumScale: 1,
+    viewportFit: "cover",
+  },
   openGraph: {
     title: 'raw.sh',
     description: 'robert washbourne\'s ✨ website ✨',
@@ -28,14 +35,6 @@ export const metadata: Metadata = {
     creator: '@rawsh0',
   },
 }
-
-export const viewport = {
-  themeColor: "#FFFFFF",
-  initialScale: 1,
-  width: "device-width",
-  maximumScale: 1,
-  viewportFit: "cover",
-};
 
 export default function RootLayout({
   children,
