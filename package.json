@@ -4,16 +4,16 @@
   "description": "",
   "packageManager": "pnpm@9.15.9",
   "engines": {
-    "node": "18.x"
+    "node": "24.x"
   },
   "main": "index.js",
   "scripts": {
     "dev": "contentlayer dev & next dev",
-    "build": "contentlayer build && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "scan": "next dev && npx react-scan@latest localhost:3000",
-    "postbuild": "node --experimental-json-modules ./lib/rss.mjs"
+    "postbuild": "node ./lib/rss.mjs"
   },
   "keywords": [],
   "author": "",
