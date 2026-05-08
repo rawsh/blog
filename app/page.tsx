@@ -7,9 +7,8 @@ import { Twitter, Linkedin, Github, Mail } from 'lucide-react';
 type Paper = {
   title: string
   href: string
-  description: string
+  venue: string
   year: string
-  role?: string
   links: {
     label: string
     href: string
@@ -20,21 +19,22 @@ const papers: Paper[] = [
   {
     title: 'ZAYA1-8B',
     href: 'https://arxiv.org/abs/2605.05365',
-    description: 'ZAYA1-8B Technical Report',
+    venue: 'ZAYA1-8B Technical Report',
     year: '2026',
-    role: 'first author',
     links: [
-      { label: 'model', href: 'https://huggingface.co/Zyphra/ZAYA1-8B' },
-      { label: 'post', href: 'https://www.zyphra.com/post/zaya1-8b' },
+      { label: 'Paper', href: 'https://arxiv.org/abs/2605.05365' },
+      { label: 'Model', href: 'https://huggingface.co/Zyphra/ZAYA1-8B' },
+      { label: 'Project Website', href: 'https://www.zyphra.com/post/zaya1-8b' },
     ],
   },
   {
     title: 'ZAYA1-base',
     href: 'https://arxiv.org/abs/2511.17127',
-    description: 'Training foundation models on a full-stack AMD platform',
+    venue: 'Training Foundation Models on a Full-Stack AMD Platform',
     year: '2025',
     links: [
-      { label: 'model', href: 'https://huggingface.co/Zyphra/ZAYA1-base' },
+      { label: 'Paper', href: 'https://arxiv.org/abs/2511.17127' },
+      { label: 'Model', href: 'https://huggingface.co/Zyphra/ZAYA1-base' },
     ],
   },
 ]
@@ -79,38 +79,28 @@ export default function Home() {
 
       <main>
         <section className="mb-10 px-2">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-slate-400">papers</h2>
-          <div className="grid grid-cols-1 gap-4">
+          <h2 className="mb-5 text-lg font-semibold text-slate-800">Preprints</h2>
+          <div className="grid grid-cols-1 gap-6">
             {papers.map((paper) => (
-              <article className="border-l border-slate-200 pl-4" key={paper.title}>
-                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                  <Link
-                    href={paper.href}
-                    className="text-xl leading-6 text-slate-600 hover:text-pink-400 transition-colors duration-100 font-medium"
-                  >
-                    {paper.title}
-                  </Link>
-                  <span className="text-sm text-gray-500 font-extralight">{paper.year}</span>
-                  {paper.role ? (
-                    <span className="text-sm text-gray-500 font-extralight">· {paper.role}</span>
-                  ) : null}
-                </div>
-                <p className="mt-1 text-sm leading-6 text-slate-500">{paper.description}</p>
-                <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm">
-                  <Link
-                    href={paper.href}
-                    className="text-slate-500 hover:text-pink-400 transition-colors duration-100"
-                  >
-                    paper
-                  </Link>
-                  {paper.links.map((link) => (
-                    <Link
-                      href={link.href}
-                      className="text-slate-500 hover:text-pink-400 transition-colors duration-100"
-                      key={link.href}
-                    >
-                      {link.label}
-                    </Link>
+              <article key={paper.title}>
+                <Link
+                  href={paper.href}
+                  className="text-xl leading-6 text-slate-700 hover:text-pink-400 transition-colors duration-100 font-medium"
+                >
+                  {paper.title}
+                </Link>
+                <p className="mt-1 text-sm leading-6 text-slate-500">{paper.venue}, {paper.year}</p>
+                <div className="mt-1 flex flex-wrap text-sm text-slate-500">
+                  {paper.links.map((link, idx) => (
+                    <React.Fragment key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="hover:text-pink-400 transition-colors duration-100"
+                      >
+                        [{link.label}]
+                      </Link>
+                      {idx < paper.links.length - 1 ? <span>,&nbsp;</span> : null}
+                    </React.Fragment>
                   ))}
                 </div>
               </article>
