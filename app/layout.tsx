@@ -17,8 +17,10 @@ export const metadata: Metadata = {
   viewport: {
     initialScale: 1,
     width: "device-width",
-    maximumScale: 1,
     viewportFit: "cover",
+  },
+  alternates: {
+    types: { 'application/rss+xml': '/feed.xml' },
   },
   openGraph: {
     title: 'raw.sh',
@@ -27,12 +29,14 @@ export const metadata: Metadata = {
     siteName: 'raw.sh',
     locale: 'en_US',
     type: 'website',
+    images: ['/author-image-full.png'],
   },
   twitter: {
     card: 'summary',
     title: 'raw.sh',
     description: 'robert washbourne\'s ✨ website ✨',
     creator: '@rawsh0',
+    images: ['/author-image-full.png'],
   },
 }
 
@@ -47,7 +51,7 @@ export default function RootLayout({
         <div className="min-h-screen">
           <main>
             <div className="container max-w-3xl mx-auto pt-8 px-4 overflow-hidden">
-              <h1 className="text-3xl font-black mb-8 m-2 text-slate-800">raw.sh</h1>
+              <Link href="/" className="inline-block text-3xl font-black mb-8 m-2 text-slate-800">raw.sh</Link>
               {children}
             </div>
           </main>

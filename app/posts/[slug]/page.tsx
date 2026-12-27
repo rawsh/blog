@@ -6,18 +6,16 @@ import { useMDXComponent } from 'next-contentlayer/hooks';
 import { Metadata } from 'next'
 
 import Image from "next/image"
-import { Code } from "bright"
-
-Code.theme = {
-  dark: "github-dark",
-  light: "github-light",
-  lightSelector: "html.light",
-}
 
 const components = {
   // img: (props: any) => <Image {...props} alt={props.alt || ''} />,
   Image,
-  pre: Code,
+}
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return allPosts.map((post) => ({ slug: post._raw.flattenedPath }))
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
@@ -27,6 +25,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return {
     title: `${post.title} | raw.sh`,
     description: post.description || `read ${post.title} on raw.sh`,
+    alternates: {
+      canonical: `/posts/${params.slug}`,
+      types: { 'application/rss+xml': '/feed.xml' },
+    },
     openGraph: {
       title: post.title,
       description: post.description || `read ${post.title} on raw.sh`,
@@ -36,9 +38,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       authors: ['Robert Washbourne'],
       images: [
         {
-          url: post.image || 'https://raw.sh/og-image.png',
-          width: 1200,
-          height: 630,
+          url: post.image || '/author-image-full.png',
           alt: post.title,
         },
       ],
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       card: 'summary_large_image',
       title: post.title,
       description: post.description || `Read ${post.title} on raw.sh`,
-      images: [post.image || 'https://raw.sh/og-image.png'],
+      images: [post.image || '/author-image-full.png'],
     },
   }
 }
@@ -69,14 +69,14 @@ export default function PostPage({ params }: { params: { slug: string } }) {
           avatar: "/author-image.png" // Update this with the correct path
         }}
       />
-      <main className="px-2 pt-8">
-        <div className="prose prose-xs lg:prose-lg xl:prose-xl prose-slate prose-headings:font-light prose-headings:text-slate-800 prose-img:rounded-xl">
+      <div className="px-2 pt-8">
+        <div className="prose prose-xs break-words lg:prose-lg xl:prose-xl prose-slate prose-headings:font-light prose-headings:text-slate-800 prose-img:rounded-xl">
           <MDXContent components={components}/>
         </div>
         <div  className="mt-12 mb-8">
           <Callback />
         </div>
-      </main>
+      </div>
     </div>
   );
 }
