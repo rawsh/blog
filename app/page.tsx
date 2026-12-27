@@ -71,12 +71,6 @@ export default function Home() {
           <div className="text-xl mb-4 leading-6">
             posttraining lead @ zyphra<br/>
           </div>
-          <div className="mb-4 flex flex-wrap gap-2 leading-none text-gray-600 font-light">
-            <div className="inline-block">interests:</div>
-            <div className="inline-block"><div className="inline-block leading-none">•</div><div className="inline-block ml-1 leading-none">synthetic pretraining</div></div>
-            <div className="inline-block"><div className="inline-block leading-none">•</div><div className="inline-block ml-1">efficient reasoning</div></div>
-            <div className="inline-block"><div className="inline-block leading-none">•</div><div className="inline-block ml-1">ttc</div></div>
-          </div>
           <div className="flex flex-wrap gap-4">
             <Link href="https://x.com/rawsh0" className="text-slate-600 hover:text-pink-400 transition-colors duration-100 font-medium"><Twitter className="inline" size={18} /></Link>
             <Link href="https://www.linkedin.com/in/robertwashbourne/" className="text-slate-600 hover:text-pink-400 transition-colors duration-100 font-medium"><Linkedin className="inline" size={18} /></Link>
