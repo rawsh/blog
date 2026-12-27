@@ -63,7 +63,7 @@ export default function Home() {
             <AvatarFallback>R</AvatarFallback>
           </Avatar>
           <div>
-            <div className="font-semibold text-gray-900">robert washbourne</div>
+            <h1 className="font-semibold text-gray-900">robert washbourne</h1>
             <div className="text-gray-500">@rawsh0</div>
           </div>
         </div>
@@ -72,16 +72,16 @@ export default function Home() {
             posttraining lead @ zyphra<br/>
           </div>
           <div className="flex flex-wrap gap-4">
-            <Link href="https://x.com/rawsh0" className="text-slate-600 hover:text-pink-400 transition-colors duration-100 font-medium"><Twitter className="inline" size={18} /></Link>
-            <Link href="https://www.linkedin.com/in/robertwashbourne/" className="text-slate-600 hover:text-pink-400 transition-colors duration-100 font-medium"><Linkedin className="inline" size={18} /></Link>
-            <Link href="https://github.com/rawsh" className="text-slate-600 hover:text-pink-400 transition-colors duration-100 font-medium"><Github className="inline" size={18} /></Link>
-            <Link href="mailto:rawashbourne@gmail.com" className="text-slate-600 hover:text-pink-400 transition-colors duration-100 font-medium"><Mail className="inline" size={18} /></Link>
+            <Link aria-label="X (Twitter)" href="https://x.com/rawsh0" className="text-slate-600 hover:text-pink-400 transition-colors duration-100 font-medium"><Twitter className="inline" size={18} /></Link>
+            <Link aria-label="LinkedIn" href="https://www.linkedin.com/in/robertwashbourne/" className="text-slate-600 hover:text-pink-400 transition-colors duration-100 font-medium"><Linkedin className="inline" size={18} /></Link>
+            <Link aria-label="GitHub" href="https://github.com/rawsh" className="text-slate-600 hover:text-pink-400 transition-colors duration-100 font-medium"><Github className="inline" size={18} /></Link>
+            <Link aria-label="Email" href="mailto:rawashbourne@gmail.com" className="text-slate-600 hover:text-pink-400 transition-colors duration-100 font-medium"><Mail className="inline" size={18} /></Link>
           </div>
         </div>
         <div className="h-px bg-slate-200 w-full"></div>
       </header>
 
-      <main>
+      <div>
         <section className="mb-10 px-2">
           <div className="grid grid-cols-1 gap-6">
             {releases.map((release) => (
@@ -129,7 +129,7 @@ export default function Home() {
             ))}
           </div>
         </section>
-      </main>
+      </div>
     </div>
   )
 }

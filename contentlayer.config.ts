@@ -4,6 +4,7 @@ import remarkGfm from "remark-gfm"
 import remarkToc from "remark-toc"
 import rehypeSlug from "rehype-slug"
 import rehypeAutolink from "rehype-autolink-headings"
+import rehypePrettyCode from "rehype-pretty-code"
 
 export const Post = defineDocumentType(() => ({
   name: 'Post',
@@ -31,7 +32,8 @@ export default makeSource({
     ],
     rehypePlugins: [
     [rehypeImgSize, { dir: "public" }] as any,
-    // rehypeHighlight
+    // highlighted at build time, so posts never depend on a remote service
+    [rehypePrettyCode, { theme: "github-dark" }] as any,
     rehypeSlug,
     rehypeAutolink
     ]
