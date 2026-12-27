@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/work-sans-latin.woff2') format('woff2');
+}
+
+/* sized to match Work Sans, so text doesn't shift when the font loads */
+@font-face {
+  font-family: 'Work Sans Fallback';
+  src: local('Arial');
+  ascent-override: 82.1%;
+  descent-override: 21.45%;
+  line-gap-override: 0%;
+  size-adjust: 113.27%;
+}
+
+body {
+  font-family: 'Work Sans', 'Work Sans Fallback', sans-serif;
+}
