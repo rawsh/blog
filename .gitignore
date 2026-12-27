@@ -1,5 +1,4 @@
 node_modules/
-.next/
-.contentlayer/
-# Million Lint
-.million
+dist/
+.astro/
+.vercel/

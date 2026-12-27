@@ -1,15 +1,10 @@
+import typography from '@tailwindcss/typography'
+
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-    content: [
-      './pages/**/*.{js,ts,jsx,tsx,mdx}',
-      './components/**/*.{js,ts,jsx,tsx,mdx}',
-      './app/**/*.{js,ts,jsx,tsx,mdx}',
-    ],
-    theme: {
-      extend: {},
-    },
-    plugins: [
-        require('@tailwindcss/typography'),
-        // ...other plugins
-    ],
-  }
+export default {
+  content: ['./src/**/*.{astro,ts}'],
+  theme: {
+    extend: {},
+  },
+  plugins: [typography],
+}
