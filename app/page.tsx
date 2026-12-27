@@ -4,7 +4,7 @@ import React from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Twitter, Linkedin, Github, Mail } from 'lucide-react';
 
-type Paper = {
+type Release = {
   title: string
   href: string
   venue: string
@@ -15,7 +15,17 @@ type Paper = {
   }[]
 }
 
-const papers: Paper[] = [
+const releases: Release[] = [
+  {
+    title: 'ZAYA1.5-8B-Diffusion',
+    href: 'https://www.zyphra.com/our-work/zaya1.5-8b-diffusion',
+    venue: 'Fast Agentic Diffusion',
+    year: '2026',
+    links: [
+      { label: 'Blog', href: 'https://www.zyphra.com/our-work/zaya1.5-8b-diffusion' },
+      { label: 'Model', href: 'https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion' },
+    ],
+  },
   {
     title: 'ZAYA1-8B',
     href: 'https://arxiv.org/abs/2605.05365',
@@ -24,7 +34,7 @@ const papers: Paper[] = [
     links: [
       { label: 'Paper', href: 'https://arxiv.org/abs/2605.05365' },
       { label: 'Model', href: 'https://huggingface.co/Zyphra/ZAYA1-8B' },
-      { label: 'Project Website', href: 'https://www.zyphra.com/post/zaya1-8b' },
+      { label: 'Blog', href: 'https://www.zyphra.com/post/zaya1-8b' },
     ],
   },
   {
@@ -79,19 +89,19 @@ export default function Home() {
 
       <main>
         <section className="mb-10 px-2">
-          <h2 className="mb-5 text-lg font-semibold text-slate-800">Preprints</h2>
+          <h2 className="mb-5 text-lg font-semibold text-slate-800">Models</h2>
           <div className="grid grid-cols-1 gap-6">
-            {papers.map((paper) => (
-              <article key={paper.title}>
+            {releases.map((release) => (
+              <article key={release.title}>
                 <Link
-                  href={paper.href}
+                  href={release.href}
                   className="text-xl leading-6 text-slate-700 hover:text-pink-400 transition-colors duration-100 font-medium"
                 >
-                  {paper.title}
+                  {release.title}
                 </Link>
-                <p className="mt-1 text-sm leading-6 text-slate-500">{paper.venue}, {paper.year}</p>
+                <p className="mt-1 text-sm leading-6 text-slate-500">{release.venue}, {release.year}</p>
                 <div className="mt-1 flex flex-wrap text-sm text-slate-500">
-                  {paper.links.map((link, idx) => (
+                  {release.links.map((link, idx) => (
                     <React.Fragment key={link.href}>
                       <Link
                         href={link.href}
@@ -99,7 +109,7 @@ export default function Home() {
                       >
                         [{link.label}]
                       </Link>
-                      {idx < paper.links.length - 1 ? <span>,&nbsp;</span> : null}
+                      {idx < release.links.length - 1 ? <span>,&nbsp;</span> : null}
                     </React.Fragment>
                   ))}
                 </div>
