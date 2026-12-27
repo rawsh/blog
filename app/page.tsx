@@ -89,7 +89,6 @@ export default function Home() {
 
       <main>
         <section className="mb-10 px-2">
-          <h2 className="mb-5 text-lg font-semibold text-slate-800">Models</h2>
           <div className="grid grid-cols-1 gap-6">
             {releases.map((release) => (
               <article key={release.title}>
