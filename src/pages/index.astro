@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content'
 import Layout from '../layouts/Layout.astro'
 import Avatar from '../components/Avatar.astro'
 import Icon from '../components/Icon.astro'
-import { releases } from '../releases'
+import { inferencePosts, releases } from '../releases'
 
 const socials = [
   { label: 'X (Twitter)', href: 'https://x.com/rawsh0', icon: 'twitter' },
@@ -49,6 +49,20 @@ const linkClass = 'hover:text-pink-400 transition-colors duration-100'
               ))}
             </div>
           </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-10 px-2">
+      <h2 class="mb-2 text-sm font-semibold uppercase tracking-[0.14em] text-slate-400">inference optimization</h2>
+      <div class="grid grid-cols-1 gap-2">
+        {inferencePosts.map((post) => (
+          <div class="py-2 text-xl">
+            <div class="text-balance leading-6">
+              <a href={post.href} class:list={['text-slate-600 font-medium', linkClass]}>{post.title}</a>
+              <span class="text-gray-600 font-extralight whitespace-nowrap"> - {post.date.toLocaleDateString('en-US', { timeZone: 'UTC' })}</span>
+            </div>
+          </div>
         ))}
       </div>
     </section>

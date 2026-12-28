@@ -42,3 +42,9 @@ export const releases: Release[] = [
     ],
   },
 ]
+
+// Zyphra inference posts, newest first
+export const inferencePosts = [
+  { title: 'GLM-5.3 on AMD MI300X', href: 'https://www.zyphra.com/our-work/glm-5.3-on-amd-mi300x', date: new Date('2026-12-28') },
+  { title: 'DeepSeek-V4.1-Flash on AMD MI300X', href: 'https://www.zyphra.com/our-work/optimizing-deepseek-v4.1-flash-on-amd-mi300x', date: new Date('2026-12-11') },
+]
